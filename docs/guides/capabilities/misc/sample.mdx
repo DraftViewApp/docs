@@ -1,0 +1,223 @@
+---
+title: Sample page
+sidebar_position: 6
+---
+
+# Ship docs-changes that everyone can review
+
+DraftView turns GitHub pull requests into a clean, Google Docs-style review experience. Non-technical stakeholders see **rendered content** — not raw Markdown — and every suggestion they make syncs back to the PR as a native GitHub Suggested Change.
+
+<CardGroup cols={3}>
+  <Card title="No GitHub account needed" icon="user-check">
+    Share a secure link. Reviewers enter a name and password — no OAuth, no setup, no GitHub terminology.
+  </Card>
+  <Card title="Edits go back to GitHub" icon="git-pull-request">
+    Every suggested change becomes a native GitHub Suggested Change the author can accept in one click.
+  </Card>
+  <Card title="Works with your docs stack" icon="file-text">
+    Supports Markdown, MDX, and AsciiDoc. If it's in a GitHub PR, DraftView can render it.
+  </Card>
+</CardGroup>
+
+---
+
+## The problem with docs review today
+
+Documentation review is broken. Authors write docs in Markdown and open a PR. Then they share a GitHub link with the PM, the legal team, or the subject-matter expert — people who don't live in GitHub.
+
+What happens next is always the same:
+
+- The reviewer opens the PR and sees raw, unrendered Markdown
+- They paste feedback into Slack, an email thread, or a Google Doc
+- The author manually translates a dozen scattered comments into actual file changes
+- A week later, nobody remembers what got addressed
+
+<Warning>
+  If your non-technical reviewers are giving feedback in Slack, you're losing precision and adding round-trips. "Can you make this clearer?" without line context guarantees at least one extra back-and-forth.
+<Warning>
+
+DraftView eliminates the translation layer between what reviewers read and what the author has to change.
+
+---
+
+## How it works
+
+<Steps>
+  <Step title="Open the PR in DraftView">
+    Paste a GitHub PR URL into the DraftView dashboard. DraftView fetches the changed doc files and renders them exactly as your readers will see them — tables, callouts, code blocks and all.
+  </Step>
+  <Step title="Share a review link">
+    Generate a secure, password-protected link for each reviewer. They don't need a GitHub account. They open the link, enter the password, and they're in.
+  </Step>
+  <Step title="Reviewers edit in-line">
+    Reviewers suggest changes directly in the rendered document — like Google Docs, but the source of truth stays in GitHub. They can highlight text, rewrite sentences, and leave comments anchored to specific lines.
+  </Step>
+  <Step title="Push to GitHub in one click">
+    Push reviewer feedback to the PR. Every edit becomes a GitHub Suggested Change. Every comment appears as a review comment. The PR author accepts or declines with one click — no copy-paste, no manual reconciliation.
+  </Step>
+</Steps>
+
+---
+
+## Use cases
+
+<Tabs>
+  <TabItem value="pm" label="Product Managers" default>
+
+PMs own the narrative. When engineering ships a new feature, the docs PR is where the story gets told — and PMs need to make sure it's accurate, on-brand, and complete.
+
+**The old way:** The PM gets a GitHub link, squints at raw Markdown, and pastes feedback into a Slack thread that the tech writer has to manually reconcile three days later.
+
+**With DraftView:** The PM opens a review link, reads the rendered content, and rewrites the off-brand paragraph directly. The tech writer sees the exact suggested change and accepts it in one click.
+
+```markdown title="What the PM used to see in GitHub"
+## Getting started
+
+To initialize the SDK, run `npm install @acme/sdk` then call
+`Acme.init({ apiKey: 'YOUR_KEY' })` with your credentials.
+Note: keys can be found in the [developer portal](#).
+```
+
+<Tip>
+  PMs can suggest changes to content without ever learning Markdown syntax. DraftView handles the formatting — they just write.
+</Tip>
+
+  </TabItem>
+  <TabItem value="legal" label="Legal & Compliance">
+
+Legal teams review docs for liability, regulatory accuracy, and precise language. Imprecise feedback creates risk.
+
+**The challenge:** Legal reviewers don't know which sentence in a rendered doc maps to which line in a Markdown file. Feedback like "soften the warranty language in section 3" leaves too much room for interpretation.
+
+**With DraftView:** Legal sees the rendered content, selects the exact sentence, and suggests a replacement. No ambiguity. The author sees exactly what to change and where.
+
+<Accordion title="Example: Legal review workflow">
+
+1. Author opens a PR updating the Terms of Service page in the docs site
+2. Legal counsel receives a DraftView review link valid for 72 hours
+3. Legal selects the sentence "guarantees uninterrupted access" and suggests "endeavours to provide access"
+4. The author accepts the change in one click — it becomes a GitHub Suggested Change under Legal's name
+5. The full audit trail lives in the PR, permanently
+
+The review is on record. GitHub is the source of truth.
+
+</Accordion>
+
+<Note>
+  DraftView review links expire automatically. You control the expiry window and can revoke a link at any time from your dashboard.
+</Note>
+
+  </TabItem>
+  <TabItem value="sme" label="Subject Matter Experts">
+
+SMEs are the hardest reviewers to get. They're busy, they don't know GitHub, and they'll skip the review entirely if the setup friction is too high.
+
+A DraftView review link removes every barrier:
+
+- No account creation
+- No GitHub terminology
+- No raw Markdown to decode
+
+They open a link, read the rendered content, and mark up what's wrong — exactly like annotating a Word document.
+
+<CardGroup cols={2}>
+  <Card title="Before DraftView" icon="x-circle">
+    SME receives a GitHub link. Sees raw Markdown. Sends a 3-paragraph email describing the inaccuracy. Tech writer replies asking for clarification. SME doesn't respond for a week.
+  </Card>
+  <Card title="With DraftView" icon="check-circle">
+    SME receives a review link. Reads rendered content. Rewrites the inaccurate paragraph directly. Tech writer accepts the change. Done in 10 minutes.
+  </Card>
+</CardGroup>
+
+<Tip>
+  The fewer steps between "SME reads the doc" and "SME submits feedback," the more likely you are to get a review at all. DraftView collapses it to one.
+</Tip>
+
+  </TabItem>
+  <TabItem value="techwriter" label="Tech Writers">
+
+If you're the tech writer, DraftView is the tool you've always wanted to hand to your stakeholders.
+
+**What you get:**
+
+- One dashboard for all open PR reviews
+- All reviewer feedback consolidated — no more hunting through Slack threads and email chains
+- Every suggestion already in GitHub Suggested Change format, ready to accept or decline
+- A full history of who reviewed what and when
+
+```bash title="What a typical review week looks like with DraftView"
+# Monday: new feature PR lands
+git checkout -b docs/onboarding-guide-v2
+
+# Tuesday: share DraftView links with PM, legal, and two SMEs
+
+# Wednesday: all four reviewers have submitted feedback in DraftView
+
+# Thursday: open the PR, accept or decline each suggestion
+#            — entire review reconciled in under 20 minutes
+```
+
+<Tip>
+Use DraftView's file navigator to jump between changed files without leaving the review interface. No more toggling between the rendered preview and the GitHub diff.
+</Tip>
+
+  </TabItem>
+</Tabs>
+
+---
+
+## What DraftView renders
+
+<CardGroup cols={3}>
+  <Card title="Markdown" icon="file">
+    GFM: tables, task lists, footnotes, strikethrough, and fenced code blocks with syntax highlighting.
+  </Card>
+  <Card title="MDX" icon="code">
+    JSX components rendered natively — tabs, cards, accordions, callouts, and custom component libraries.
+  </Card>
+  <Card title="AsciiDoc" icon="book">
+    Full AsciiDoc rendering via Asciidoctor.js, including admonitions, listing blocks, and include directives.
+  </Card>
+</CardGroup>
+
+---
+
+## Frequently asked questions
+
+<Accordion title="Do reviewers need a GitHub account?">
+
+No. External reviewers access DraftView through a secure, password-protected link you generate from your dashboard. They enter a password, choose a display name, and they're reviewing — no OAuth, no account creation, no GitHub terminology.
+
+For DraftView users reviewing their own team's PRs directly, a GitHub account is required so that suggestions are posted under their name.
+
+</Accordion>
+
+<Accordion title="Where does reviewer feedback actually go?">
+
+Every edit a reviewer makes is converted to a **GitHub Suggested Change** — the native GitHub feature that lets PR authors accept changes in one click. Comments appear as PR review comments, anchored to the relevant lines. All feedback lives in GitHub, in the PR thread, permanently on record.
+
+</Accordion>
+
+<Accordion title="What happens if the PR is updated while review is in progress?">
+
+DraftView snapshots the PR at the time the review link is created. Reviewers always see the version of the docs that was current when you shared the link — even if the author pushes additional commits while the review is still open.
+
+</Accordion>
+
+<Accordion title="Can I control how long a review link is active?">
+
+Yes. When you create a review link you set an expiry (up to 7 days) and a maximum number of submissions. You can also revoke any link at any time from your dashboard. Reviewers who open a revoked link see a clear message that the link is no longer active.
+
+</Accordion>
+
+<Accordion title="Does DraftView work with private repositories?">
+
+Yes, for DraftView Pro users. Private repo reviews require the DraftView GitHub App to be installed on the repository. The GitHub App installation takes about 90 seconds and can be scoped to specific repos only. Public repos work on the free plan with no setup required.
+
+</Accordion>
+
+<Accordion title="What does the diff view show?">
+
+DraftView shows the PR diff in the rendered document — additions are highlighted in green, removals in red — at the rendered content level, not the raw Markdown level. Reviewers see exactly what changed and in what context, without having to mentally parse diff syntax.
+
+</Accordion>
