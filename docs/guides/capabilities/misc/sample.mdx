@@ -1,5 +1,5 @@
 ---
-title: Sample page
+title: DraftView for PR reviews
 sidebar_position: 6
 ---
 
@@ -7,7 +7,8 @@ import { Steps, Step, CardGroup, Card, Note } from "@mintlify/components";
 
 # Ship docs-changes that everyone can review
 
-DraftView turns GitHub pull requests into a clean, Google Docs-style review experience. All stakeholders see **rendered content** — not raw Markdown — and every suggestion they make syncs back to the PR as a native GitHub Suggested Change.
+DraftView turns GitHub pull requests into a clean, Google Docs-style review experience. All stakeholders see **rendered content**, the finished article with tables, callouts, code and all, not raw Markdown. 
+Every suggestion they make syncs back to the PR as a native GitHub Suggested Change.
 
 <CardGroup cols={3}>
   <Card title="No GitHub account needed" icon="user-check">
@@ -25,7 +26,7 @@ DraftView turns GitHub pull requests into a clean, Google Docs-style review expe
 
 ## The problem with docs review today
 
-Documentation review is broken. Authors write docs in Markdown and open a PR. Then they share a GitHub link with the PM, the legal team, or the subject-matter expert — people who don't live in GitHub.
+Docs-as-code documentation review has always been broken. Authors write docs in Markdown, MDX, or AsciiDoc (or some other format) and open a PR. Then they share a GitHub link with the PM, the legal team, or the subject-matter expert — people who don't live in GitHub.
 
 What happens next is always the same:
 
@@ -35,7 +36,8 @@ What happens next is always the same:
 - A week later, nobody remembers what got addressed
 
 <Warning>
-  If your reviewers are giving feedback in Slack, you're losing precision and adding round-trips. "Can you make this clearer?" without line context guarantees at least one extra back-and-forth.
+  If your reviewers are giving feedback in Slack, you're losing precision and adding round-trips. 
+  "Can you make this clearer?" without line context guarantees at least one extra back-and-forth.
 </Warning>
 
 DraftView eliminates the translation layer between what reviewers read and what the author has to change.
@@ -64,6 +66,48 @@ DraftView eliminates the translation layer between what reviewers read and what 
 ## Use cases
 
 <Tabs>
+  <TabItem value="ai" label="AI-Generated Docs">
+
+AI is writing your first drafts. That's fine, but someone still has to check them.
+
+The problem isn't that AI makes things up. The problem is that when it does, there's no clean way for a human to correct it *in the same workflow the AI is already using*.
+Feedback lands in Slack. The AI doesn't see it. The loop breaks.
+
+**DraftView is the missing link for human-verified docs**.
+
+When an AI agent opens a PR with generated documentation, DraftView renders it exactly as readers will see it. A human reviewer reads it, catches the hallucinated API parameter, and suggests the correction directly in the rendered view. That suggestion becomes a GitHub Suggested Change, sitting right there in the PR, waiting.
+
+The AI agent picks it up on the next run. No translation. No copy-paste. The correction is already in the format the agent can read and act on.
+
+<CardGroup cols={2}>
+<Card title="Human review, AI-speed iteration" icon="zap">
+Reviewers don't slow down the pipeline — they plug into it. Suggestions go straight to GitHub where the agent is already listening.
+</Card>
+<Card title="Full audit trail, no extra tooling" icon="shield-check">
+Every human correction is on record in the PR. Who reviewed it, what they changed, when it was accepted — all in GitHub, permanently.
+</Card>
+</CardGroup> 
+
+```bash title="A typical AI docs pipeline with DraftView in the loop"
+# 1. AI agent generates documentation and opens a PR
+#e.g. via GitHub Actions, a custom agent, or Copilot Workspace 
+
+# 2. Reviewers opens the PR in DraftView 
+#Rendered content, no raw Markdown, no diff syntax to decode
+
+# 3. Reviewer catches a subtle error in the generated content
+#Selects the sentence, suggests the correction inline
+
+# 4. GitHub Suggested Change lands on the PR
+#The AI agent picks it up: accept, revise, or flag for follow-up 
+
+# 5. Corrected doc is merged, reviewed by a human, delivered at AI speed
+```
+
+This isn't a future workflow. If your team is already using AI to draft docs and opening PRs, you have the pipeline. DraftView is the missing review layer that makes it safe to 
+ship.
+
+  </TabItem>
   <TabItem value="pm" label="Product Managers" default>
 
 PMs own the narrative. When engineering ships a new feature, the docs PR is where the story gets told — and PMs need to make sure it's accurate, on-brand, and complete.
